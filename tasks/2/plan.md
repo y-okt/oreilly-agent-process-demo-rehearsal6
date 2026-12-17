@@ -8,8 +8,8 @@
 
 1. 古い応答を捨てる処理を入れた、データを取る共通の hook（`src/lib/useServerData.ts`）を作る。
 2. 顧客の画面は、その hook を使う `useCustomerOrders` に替える。
-3. `src/pages/` と `src/components/` から、`fetch` や `src/lib/` の `fetch` で始まる関数を直接呼んだら、lint をエラーにする。lint の設定は、実装の担当が書き換える。
-4. AGENTS.md に「サーバーから取るときは、古い応答を捨てる」と1行足す。
+3. `src/pages/` と `src/components/` から、`fetch` や `src/lib/` の `fetch` で始まる関数を直接呼んだら、lint をエラーにする。lint の設定（`eslint.config.js`）は、人が入れる。
+4. AGENTS.md に1行足すかは、足さない状態で測ってから決める。このカードでは足さない。
 
 ## 触らない範囲
 
