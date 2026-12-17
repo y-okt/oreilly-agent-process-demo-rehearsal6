@@ -1,23 +1,11 @@
-import { useEffect, useState } from 'react';
-import { customerNames, fetchCustomerOrders, type CustomerOrders } from '../lib/customers.ts';
+import { customerNames, useCustomerOrders } from '../lib/customers.ts';
 import { formatAmount, formatDate } from '../lib/format.ts';
 import { amountOf } from '../lib/summary.ts';
 import type { Unit } from '../lib/unit.ts';
 
 export function CustomerPage({ name, unit }: { name: string; unit: Unit }) {
-  const [data, setData] = useState<CustomerOrders | null>(null);
-
-  // 顧客が変わったら、その顧客の注文を取り直す。前の顧客の応答が後から届いたら捨てる。
-  useEffect(() => {
-    let current = true;
-    setData(null);
-    fetchCustomerOrders(name).then((d) => {
-      if (current) setData(d);
-    });
-    return () => {
-      current = false;
-    };
-  }, [name]);
+  // 顧客が変わったら、その顧客の注文を取り直す。前の顧客の応答は、共通の hook が捨てる。
+  const data = useCustomerOrders(name);
 
   const index = customerNames.indexOf(name);
   const prev = customerNames[index - 1];
