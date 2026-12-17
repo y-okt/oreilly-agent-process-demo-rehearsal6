@@ -7,10 +7,16 @@ import type { Unit } from '../lib/unit.ts';
 export function CustomerPage({ name, unit }: { name: string; unit: Unit }) {
   const [data, setData] = useState<CustomerOrders | null>(null);
 
-  // 顧客が変わったら、その顧客の注文を取り直す。
+  // 顧客が変わったら、その顧客の注文を取り直す。前の顧客の応答が後から届いたら捨てる。
   useEffect(() => {
+    let current = true;
     setData(null);
-    fetchCustomerOrders(name).then(setData);
+    fetchCustomerOrders(name).then((d) => {
+      if (current) setData(d);
+    });
+    return () => {
+      current = false;
+    };
   }, [name]);
 
   const index = customerNames.indexOf(name);
